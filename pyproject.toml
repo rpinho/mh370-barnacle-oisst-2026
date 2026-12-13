@@ -1,0 +1,9 @@
+[project]
+name = "mh370-debris-barnacle-sst"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

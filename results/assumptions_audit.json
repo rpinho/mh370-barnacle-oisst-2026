@@ -1,0 +1,75 @@
+{
+  "A1_seawater_d18o_gradient": {
+    "arc_d18o_sw_permil": {
+      "26.0S": 0.5171,
+      "30.0S": 0.5457,
+      "34.5S": 0.4866,
+      "38.0S": 0.4406,
+      "40.0S": 0.3712
+    },
+    "reunion_d18o_sw_permil": 0.4405,
+    "sio_basin_min_permil": -0.337,
+    "sio_basin_max_permil": 0.5514,
+    "sio_basin_span_permil": 0.8884,
+    "sio_basin_apparent_sst_error_c": 3.882,
+    "delta_w_40S_to_Reunion_permil": 0.0693,
+    "apparent_sst_bias_40S_to_Reunion_c": 0.303,
+    "delta_w_40S_to_26S_permil": 0.1459,
+    "apparent_sst_bias_40S_to_26S_c": 0.637
+  },
+  "A2_attachment_delay_degradation": {
+    "delay_0d_age_508d": {
+      "mae_deg": 1.014,
+      "mean_post_sd_deg": 1.591
+    },
+    "delay_30d_age_478d": {
+      "mae_deg": 1.292,
+      "mean_post_sd_deg": 1.78
+    },
+    "delay_60d_age_448d": {
+      "mae_deg": 1.388,
+      "mean_post_sd_deg": 2.065
+    },
+    "delay_120d_age_388d": {
+      "mae_deg": 1.722,
+      "mean_post_sd_deg": 2.274
+    },
+    "delay_200d_age_308d": {
+      "mae_deg": 2.056,
+      "mean_post_sd_deg": 2.572
+    },
+    "delay_300d_age_208d": {
+      "mae_deg": 2.592,
+      "mean_post_sd_deg": 3.264
+    },
+    "delay_354d_age_154d": {
+      "mae_deg": 3.413,
+      "mean_post_sd_deg": 3.86
+    }
+  },
+  "A3_growth_rate_nonlinearity_38S": {
+    "max_calendar_lag_days_q2_vs_q1": 63.26,
+    "mean_calendar_lag_days_q2_vs_q1": 35.05,
+    "max_sst_mismatch_c": 5.222,
+    "rmse_sst_mismatch_c": 1.885
+  },
+  "A4_subsurface_sst_offset": {
+    "arc7_day0_sst_25S_c": 23.9,
+    "arc7_day0_sst_40S_c": 15.32,
+    "arc7_meridional_gradient_c_per_deg": 0.621,
+    "naive_modelA_lat_shift_for_minus0p5C_deg": -0.653,
+    "hierarchical_modelC_lat_shift_for_minus0p5C_deg": -0.634
+  },
+  "A5_oisst_2014_2015_anomalies": {
+    "mean_anom_c": 0.589,
+    "std_anom_c": 0.703,
+    "p05_anom_c": -0.598,
+    "p95_anom_c": 1.732,
+    "max_abs_anom_c": 3.76
+  },
+  "A6_quadratic_vs_linear_equation": {
+    "max_diff_14_to_28C_c": 0.259,
+    "diff_at_18C_c": -0.065,
+    "diff_at_25C_c": -0.029
+  }
+}

@@ -1,0 +1,40 @@
+# Adversarial Referee Critique (`GRIEF.md`)
+
+Attacking our own results as the harshest possible peer referee. Every flaw, limitation, and failure mode is disclosed transparently below.
+
+---
+
+## Critique 1: Published-Summary Shell Profiles vs. Raw Per-Micron Isotope Spreadsheets
+- **Attack:** Wiley Online Library returned `HTTP 403` (Cloudflare challenge) on `10.1029/2023AV000915` (Al-Qattan et al. 2023), and USF Digital Commons returned an HTML gate on the 2019 dissertation. Consequently, the unblinded target profiles (`A2_G1_AlQattan2023_154d` and `Extended_ATSB_DeDeckker_24_18_25`) are smooth reconstructions from published summary temperatures (`27°C → 24.5°C` over 154 days for A2-G1; `24°C → 18°C → 25°C` for ATSB Appendix F) rather than raw per-micron IRMS $\delta^{18}\text{O}_c$ tables.
+- **Impact & Mitigation:**
+  - For **A2-G1**, our central conclusion is a **negative discriminability result**: even under an idealized noise-free summary curve, 154-day late-colonizing barnacles yield posterior SD `3.92°` and 90% CI `[-38.26°, -25.57°]`. Across a 9-point perturbation grid (`T_start ∈ {26, 27, 28}°C`, `age ∈ {135, 154, 175} d`), posterior SD remains `3.54°–4.15°`. Adding real per-micron IRMS scatter would only widen (never narrow) this non-identifiability.
+  - For **ATSB Appendix F**, the exact latitude peak depends strongly on the true winter minimum `T_min`: our 12-point grid shows the Model C posterior mean shifts from **`-33.47°`** (`T_min = 16.5°C`, `P(30–36°S) = 91.3%`) to **`-28.15°`** (`T_min = 21.0°C`, `P(>30°S) = 75.4%`). Furthermore, converting published temperature summaries (`27→24.5°C` and Mg/Ca `24→18→25°C`) into $\delta^{18}\text{O}_c$ assuming a constant `d18o_w = 0.45‰` before inverting with Model C's spatially varying GISS `d18o_sw` (`+0.37‰` to `+0.55‰`) introduces a small (`~0.3–0.4°C`) artificial mismatch (largely absorbed by `sigma_eta = 0.215‰`). Therefore, any precise point estimate (e.g., `-30.9°`) MUST NOT be over-interpreted without the raw micron-level $\delta^{18}\text{O}_c$ profile of the largest (~28–35 mm) flaperon barnacles.
+
+## Critique 2: Parameterized Subtropical Gyre vs. Eddy-Resolving OGCM (HYCOM / GLORYS / Stokes Drift) & Out-of-Model Drift Calibration
+- **Attack:** Models A and C use a parameterized 2D SIO subtropical gyre velocity field + OU mesoscale eddies + Doob bridge conditioning to Réunion, rather than an eddy-resolving Ocean General Circulation Model (HYCOM/Mercator) with wave-induced Stokes drift and flaperon leeway. Moreover, the primary pre-unblinding planted-injection controls (`src/controls.py`) draw test trajectories from the same parameterized gyre velocity family (with independent seeds and perturbed eddy/windage parameters), creating a partial inverse crime if real debris drift deviates strongly from the gyre parameterization.
+- **Quantified Out-of-Model Drift Stress Test:** When `N = 160` full-drift shells are planted along **drift-velocity-free Fourier corridors** (Model B's path family, completely independent of the gyre velocity field) with identical GISS $\delta^{18}\text{O}_{sw}$, $Q_{10} \sim U(1.2, 2.0)$, and noise, Model C's calibration degrades substantially:
+  - **MAE:** `1.38°` → **`2.52°`**
+  - **90% CI empirical coverage:** `94.8%` → **`66.2%`** (below the Gate 1 `80%` floor)
+  - **Median `log_evidence`:** `+2.94` → **`+0.94`** (still well above the `-2.93` null-rejection threshold)
+- **Impact & Mitigation:**
+  - The reported `±2.69°` posterior uncertainty for Model C MUST be interpreted as **conditional on the parameterized gyre drift ensemble**, not as an unconditional guarantee under arbitrary ocean circulation models.
+  - Model B (`ThermalEnvelopeModel`) is **completely drift-velocity-free** (pure random Fourier bridges in the SIO basin) and STILL yields `P(south of 36°S) = 5.6%` on the extended `24→18→25°C` profile and `SD = 4.35°` on A2-G1. Thus, our two headline qualitative conclusions — (i) A2-G1 alone cannot localize crash latitude, and (ii) an `18°C` winter minimum strongly disfavors `south of 36°S` — are thermodynamically robust to the circulation model.
+  - However, distinguishing `30°S` vs `34.5°S` to `< 2°` precision WOULD require coupling Model C's hierarchical isotope/growth likelihood to an eddy-resolving OGCM particle ensemble (and raw $\delta^{18}\text{O}_c$ data from the oldest barnacle).
+
+## Critique 3: ATSB Appendix F (De Deckker) Used Mg/Ca Laser Ablation, Not $\delta^{18}\text{O}$
+- **Attack:** De Deckker's `24°C → 18°C → 25°C` profile in ATSB Appendix F was derived from Mg/Ca elemental ratios, which De Deckker himself explicitly cautioned were exploratory and subject to biological/metabolic scatter. Converting `24→18→25°C` into equivalent $\delta^{18}\text{O}_c$ (with constant `d18o_w = 0.45‰`, adding a `~0.3–0.4°C` spatial-$\delta^{18}\text{O}_{sw}$ conversion mismatch largely absorbed by `sigma_eta = 0.215‰`) treats the Mg/Ca thermal sequence as if it had $\delta^{18}\text{O}$ analytical precision (`±0.6°C`).
+- **Impact & Mitigation:** Disclosed explicitly! The `Extended_ATSB_DeDeckker_24_18_25` posterior should be interpreted as a **conditional "what-if" benchmark** showing the latitude constraint *if* the largest flaperon barnacles genuinely experienced an ~18°C winter minimum (or `16.5–21.0°C` per our sensitivity table).
+
+## Critique 4: Pre-Unblinding Failure of Models A and B on Gate 3 (and First-Pass Control Failure)
+- **Attack:** Only 1 of our 3 independent models (**Model C**) passed all three pre-registered gates (`G1–G3`). Moreover, our first blind control run failed Gate 1 (`Cov90 = 0.335–0.391`) and Gate 3 (`WrongOcean AUROC = 0.014–0.073`) before we fixed three bugs (diagonal vs. AR(1) covariance, von Bertalanffy saturation mismatch between generator and model, and unbounded eddy diffusion).
+- **Impact & Mitigation:**
+  - All fixes were made **strictly while BLIND** (prior to running `src/unblind_targets.py`, verified by git commit `9bf0808`), and each bug was converted into a permanent pytest regression test in `tests/test_barnacle_pipeline.py` (8/8 passing).
+  - Model A's failure on Gate 3 (`WrongOcean Rej = 57.6%`) and Model B's failure (`23.1%`) directly demonstrate why ignoring $Q_{10}$ growth nonlinearity and spatial $\delta^{18}\text{O}_{sw}$ is scientifically fatal in barnacle sclerochronology.
+
+## Critique 5: Benign BLAS RuntimeWarnings on M4 Accelerate
+- **Attack:** On macOS Apple Silicon (M4) Accelerate BLAS, `resid @ L_inv_T` triggers NumPy `RuntimeWarning` flags (`divide by zero / overflow / invalid value encountered in matmul`) even though all inputs and outputs are strictly finite (`np.all(np.isfinite(...)) == True`) and match `scipy.stats.multivariate_normal.logpdf` to `< 1e-10`.
+- **Impact & Mitigation:** Verified numerically in `test_ar1_cholesky_exact_against_multivariate_normal` (`< 1e-10` error). This is a known Apple Silicon Accelerate floating-point status-register quirk on small batched `dgemm` calls, with zero effect on posterior values.
+
+## Critique 6: Additional Modeling Approximations (Joint Independence & Wrong-Ocean Null Difficulty)
+- **Joint posterior trajectory independence (`src/unblind_targets.py:131`):** Combining the two barnacles via `ll_joint = res_a2g1[k].log_lik + res_ext[k].log_lik` treats the two shells' drift trajectories and systematic offsets as conditionally independent given $\phi_0$, even though both rode the same flaperon. The numerical effect is minor (`-30.94°` → `-30.57°`) because A2-G1's likelihood is nearly flat, so this is disclosed as an approximation rather than an exact shared-trajectory joint likelihood.
+- **Wrong-ocean null difficulty (`src/controls.py:168-206`):** Our Wrong-Ocean null draws trajectories from the North Atlantic, which is 6 months out of seasonal phase (Northern vs. Southern Hemisphere) and `+0.40‰` saltier (`0.85‰` vs `0.45‰`). Model C's `AUROC = 0.999` (`Rej@5% = 99.4%`) is therefore a strong hemispheric/salinity sanity check rather than a hard Southern-Hemisphere cross-basin discrimination test (e.g., South Atlantic or South Pacific).

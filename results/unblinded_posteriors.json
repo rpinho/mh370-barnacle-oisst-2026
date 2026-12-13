@@ -1,0 +1,693 @@
+{
+  "passing_models": [
+    "Model_C_Hierarchical"
+  ],
+  "targets": {
+    "A2_G1_AlQattan2023_154d": {
+      "A": {
+        "model": "Model_A_Lagrangian",
+        "mean_lat": -30.507,
+        "sd_lat": 3.797,
+        "map_lat": -27.0,
+        "ci90": [
+          -37.82,
+          -25.52
+        ],
+        "p_north_of_30S": 0.4758,
+        "p_30S_to_36S": 0.4344,
+        "p_south_of_36S": 0.0897,
+        "log_evidence": -18.843,
+        "best_rmse": 0.327
+      },
+      "B": {
+        "model": "Model_B_ThermalEnvelope",
+        "mean_lat": -31.504,
+        "sd_lat": 4.346,
+        "map_lat": -25.0,
+        "ci90": [
+          -39.32,
+          -25.55
+        ],
+        "p_north_of_30S": 0.4053,
+        "p_30S_to_36S": 0.4144,
+        "p_south_of_36S": 0.1802,
+        "log_evidence": -6.935,
+        "best_rmse": 0.2245
+      },
+      "C": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -30.839,
+        "sd_lat": 3.916,
+        "map_lat": -27.0,
+        "ci90": [
+          -38.26,
+          -25.57
+        ],
+        "p_north_of_30S": 0.4435,
+        "p_30S_to_36S": 0.4453,
+        "p_south_of_36S": 0.1113,
+        "log_evidence": 11.021,
+        "best_rmse": 0.07
+      }
+    },
+    "Extended_ATSB_DeDeckker_24_18_25": {
+      "A": {
+        "model": "Model_A_Lagrangian",
+        "mean_lat": -31.686,
+        "sd_lat": 2.08,
+        "map_lat": -32.0,
+        "ci90": [
+          -35.17,
+          -28.21
+        ],
+        "p_north_of_30S": 0.2148,
+        "p_30S_to_36S": 0.78,
+        "p_south_of_36S": 0.0052,
+        "log_evidence": -42.977,
+        "best_rmse": 1.0121
+      },
+      "B": {
+        "model": "Model_B_ThermalEnvelope",
+        "mean_lat": -29.828,
+        "sd_lat": 3.506,
+        "map_lat": -28.0,
+        "ci90": [
+          -36.76,
+          -25.45
+        ],
+        "p_north_of_30S": 0.5513,
+        "p_30S_to_36S": 0.3929,
+        "p_south_of_36S": 0.0558,
+        "log_evidence": -11.54,
+        "best_rmse": 0.5194
+      },
+      "C": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -30.94,
+        "sd_lat": 2.689,
+        "map_lat": -30.5,
+        "ci90": [
+          -35.33,
+          -26.43
+        ],
+        "p_north_of_30S": 0.3284,
+        "p_30S_to_36S": 0.6663,
+        "p_south_of_36S": 0.0053,
+        "log_evidence": 3.439,
+        "best_rmse": 0.2082
+      }
+    },
+    "Joint_A2G1_plus_Extended": {
+      "A": {
+        "model": "Joint_A",
+        "mean_lat": -31.341,
+        "sd_lat": 2.066,
+        "map_lat": -32.0,
+        "ci90": [
+          -34.66,
+          -28.0
+        ],
+        "p_north_of_30S": 0.2594,
+        "p_30S_to_36S": 0.7384,
+        "p_south_of_36S": 0.0022,
+        "log_evidence": -61.652,
+        "best_rmse": 0.6695
+      },
+      "B": {
+        "model": "Joint_B",
+        "mean_lat": -29.306,
+        "sd_lat": 3.282,
+        "map_lat": -25.0,
+        "ci90": [
+          -35.75,
+          -25.35
+        ],
+        "p_north_of_30S": 0.6112,
+        "p_30S_to_36S": 0.3539,
+        "p_south_of_36S": 0.0349,
+        "log_evidence": -18.352,
+        "best_rmse": 0.3719
+      },
+      "C": {
+        "model": "Joint_C",
+        "mean_lat": -30.57,
+        "sd_lat": 2.61,
+        "map_lat": -30.5,
+        "ci90": [
+          -34.92,
+          -26.3
+        ],
+        "p_north_of_30S": 0.372,
+        "p_30S_to_36S": 0.6254,
+        "p_south_of_36S": 0.0026,
+        "log_evidence": 14.644,
+        "best_rmse": 0.1391
+      }
+    }
+  },
+  "sensitivity": {
+    "A2_G1_grid_ModelC": {
+      "Tstart26_age135d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -31.832,
+        "sd_lat": 4.116,
+        "map_lat": -32.0,
+        "ci90": [
+          -39.11,
+          -25.77
+        ],
+        "p_north_of_30S": 0.3498,
+        "p_30S_to_36S": 0.4741,
+        "p_south_of_36S": 0.1761,
+        "log_evidence": 12.29,
+        "best_rmse": 0.0638
+      },
+      "Tstart26_age154d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -32.051,
+        "sd_lat": 4.151,
+        "map_lat": -32.0,
+        "ci90": [
+          -39.28,
+          -25.83
+        ],
+        "p_north_of_30S": 0.3308,
+        "p_30S_to_36S": 0.4757,
+        "p_south_of_36S": 0.1935,
+        "log_evidence": 11.421,
+        "best_rmse": 0.0784
+      },
+      "Tstart26_age175d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -32.327,
+        "sd_lat": 4.133,
+        "map_lat": -33.5,
+        "ci90": [
+          -39.35,
+          -25.92
+        ],
+        "p_north_of_30S": 0.3034,
+        "p_30S_to_36S": 0.4868,
+        "p_south_of_36S": 0.2097,
+        "log_evidence": 10.466,
+        "best_rmse": 0.0823
+      },
+      "Tstart27_age135d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -30.844,
+        "sd_lat": 3.901,
+        "map_lat": -27.0,
+        "ci90": [
+          -38.17,
+          -25.57
+        ],
+        "p_north_of_30S": 0.4426,
+        "p_30S_to_36S": 0.4488,
+        "p_south_of_36S": 0.1087,
+        "log_evidence": 11.948,
+        "best_rmse": 0.0673
+      },
+      "Tstart27_age154d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -30.839,
+        "sd_lat": 3.916,
+        "map_lat": -27.0,
+        "ci90": [
+          -38.26,
+          -25.57
+        ],
+        "p_north_of_30S": 0.4435,
+        "p_30S_to_36S": 0.4453,
+        "p_south_of_36S": 0.1113,
+        "log_evidence": 11.021,
+        "best_rmse": 0.07
+      },
+      "Tstart27_age175d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -30.9,
+        "sd_lat": 3.929,
+        "map_lat": -27.0,
+        "ci90": [
+          -38.29,
+          -25.58
+        ],
+        "p_north_of_30S": 0.4352,
+        "p_30S_to_36S": 0.4498,
+        "p_south_of_36S": 0.115,
+        "log_evidence": 10.093,
+        "best_rmse": 0.0788
+      },
+      "Tstart28_age135d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -29.969,
+        "sd_lat": 3.655,
+        "map_lat": -27.0,
+        "ci90": [
+          -37.12,
+          -25.42
+        ],
+        "p_north_of_30S": 0.5405,
+        "p_30S_to_36S": 0.3944,
+        "p_south_of_36S": 0.0651,
+        "log_evidence": 11.227,
+        "best_rmse": 0.0717
+      },
+      "Tstart28_age154d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -29.771,
+        "sd_lat": 3.582,
+        "map_lat": -27.0,
+        "ci90": [
+          -36.87,
+          -25.41
+        ],
+        "p_north_of_30S": 0.5626,
+        "p_30S_to_36S": 0.3788,
+        "p_south_of_36S": 0.0586,
+        "log_evidence": 10.275,
+        "best_rmse": 0.0678
+      },
+      "Tstart28_age175d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -29.662,
+        "sd_lat": 3.54,
+        "map_lat": -27.0,
+        "ci90": [
+          -36.72,
+          -25.41
+        ],
+        "p_north_of_30S": 0.5722,
+        "p_30S_to_36S": 0.3725,
+        "p_south_of_36S": 0.0553,
+        "log_evidence": 9.411,
+        "best_rmse": 0.0678
+      }
+    },
+    "Extended_Tmin_grid_ModelC": {
+      "Tmin16.5_age400d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -32.291,
+        "sd_lat": 2.011,
+        "map_lat": -32.0,
+        "ci90": [
+          -35.99,
+          -29.28
+        ],
+        "p_north_of_30S": 0.0868,
+        "p_30S_to_36S": 0.8838,
+        "p_south_of_36S": 0.0295,
+        "log_evidence": -3.676,
+        "best_rmse": 0.2828
+      },
+      "Tmin16.5_age450d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -33.357,
+        "sd_lat": 2.252,
+        "map_lat": -34.5,
+        "ci90": [
+          -36.29,
+          -29.1
+        ],
+        "p_north_of_30S": 0.0793,
+        "p_30S_to_36S": 0.8895,
+        "p_south_of_36S": 0.0312,
+        "log_evidence": -0.506,
+        "best_rmse": 0.2678
+      },
+      "Tmin16.5_age480d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -33.465,
+        "sd_lat": 1.985,
+        "map_lat": -33.5,
+        "ci90": [
+          -36.21,
+          -29.73
+        ],
+        "p_north_of_30S": 0.0573,
+        "p_30S_to_36S": 0.9129,
+        "p_south_of_36S": 0.0298,
+        "log_evidence": -0.269,
+        "best_rmse": 0.2545
+      },
+      "Tmin18.0_age400d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -30.931,
+        "sd_lat": 2.484,
+        "map_lat": -31.0,
+        "ci90": [
+          -35.05,
+          -26.32
+        ],
+        "p_north_of_30S": 0.2936,
+        "p_30S_to_36S": 0.6961,
+        "p_south_of_36S": 0.0103,
+        "log_evidence": 0.491,
+        "best_rmse": 0.2399
+      },
+      "Tmin18.0_age450d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -30.94,
+        "sd_lat": 2.689,
+        "map_lat": -30.5,
+        "ci90": [
+          -35.33,
+          -26.43
+        ],
+        "p_north_of_30S": 0.3284,
+        "p_30S_to_36S": 0.6663,
+        "p_south_of_36S": 0.0053,
+        "log_evidence": 3.439,
+        "best_rmse": 0.2082
+      },
+      "Tmin18.0_age480d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -31.301,
+        "sd_lat": 2.632,
+        "map_lat": -33.5,
+        "ci90": [
+          -35.19,
+          -26.65
+        ],
+        "p_north_of_30S": 0.2804,
+        "p_30S_to_36S": 0.7154,
+        "p_south_of_36S": 0.0042,
+        "log_evidence": 3.566,
+        "best_rmse": 0.2082
+      },
+      "Tmin19.5_age400d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -29.551,
+        "sd_lat": 2.644,
+        "map_lat": -30.5,
+        "ci90": [
+          -33.98,
+          -25.44
+        ],
+        "p_north_of_30S": 0.5181,
+        "p_30S_to_36S": 0.4783,
+        "p_south_of_36S": 0.0037,
+        "log_evidence": 3.747,
+        "best_rmse": 0.1799
+      },
+      "Tmin19.5_age450d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -29.279,
+        "sd_lat": 2.504,
+        "map_lat": -30.5,
+        "ci90": [
+          -33.85,
+          -25.57
+        ],
+        "p_north_of_30S": 0.5711,
+        "p_30S_to_36S": 0.4277,
+        "p_south_of_36S": 0.0012,
+        "log_evidence": 6.445,
+        "best_rmse": 0.1284
+      },
+      "Tmin19.5_age480d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -29.409,
+        "sd_lat": 2.582,
+        "map_lat": -28.0,
+        "ci90": [
+          -33.98,
+          -25.62
+        ],
+        "p_north_of_30S": 0.5571,
+        "p_30S_to_36S": 0.442,
+        "p_south_of_36S": 0.0008,
+        "log_evidence": 6.467,
+        "best_rmse": 0.1284
+      },
+      "Tmin21.0_age400d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -28.204,
+        "sd_lat": 2.38,
+        "map_lat": -25.5,
+        "ci90": [
+          -32.87,
+          -25.29
+        ],
+        "p_north_of_30S": 0.7409,
+        "p_30S_to_36S": 0.2585,
+        "p_south_of_36S": 0.0007,
+        "log_evidence": 5.955,
+        "best_rmse": 0.157
+      },
+      "Tmin21.0_age450d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -28.145,
+        "sd_lat": 2.226,
+        "map_lat": -27.0,
+        "ci90": [
+          -32.49,
+          -25.34
+        ],
+        "p_north_of_30S": 0.7538,
+        "p_30S_to_36S": 0.246,
+        "p_south_of_36S": 0.0002,
+        "log_evidence": 8.126,
+        "best_rmse": 0.1127
+      },
+      "Tmin21.0_age480d": {
+        "model": "Model_C_Hierarchical",
+        "mean_lat": -28.174,
+        "sd_lat": 2.251,
+        "map_lat": -27.0,
+        "ci90": [
+          -32.65,
+          -25.36
+        ],
+        "p_north_of_30S": 0.7538,
+        "p_30S_to_36S": 0.246,
+        "p_south_of_36S": 0.0001,
+        "log_evidence": 8.066,
+        "best_rmse": 0.1127
+      }
+    },
+    "Calibration_Offset_Extended": {
+      "cal_shift_-1.0C": {
+        "Model_A": {
+          "model": "Model_A_Lagrangian",
+          "mean_lat": -29.944,
+          "sd_lat": 2.22,
+          "map_lat": -29.5,
+          "ci90": [
+            -33.6,
+            -26.22
+          ],
+          "p_north_of_30S": 0.4829,
+          "p_30S_to_36S": 0.5165,
+          "p_south_of_36S": 0.0005,
+          "log_evidence": -44.344,
+          "best_rmse": 1.5226
+        },
+        "Model_C": {
+          "model": "Model_C_Hierarchical",
+          "mean_lat": -29.416,
+          "sd_lat": 2.602,
+          "map_lat": -30.5,
+          "ci90": [
+            -34.14,
+            -25.6
+          ],
+          "p_north_of_30S": 0.5522,
+          "p_30S_to_36S": 0.4464,
+          "p_south_of_36S": 0.0014,
+          "log_evidence": 2.995,
+          "best_rmse": 0.2082
+        }
+      },
+      "cal_shift_-0.5C": {
+        "Model_A": {
+          "model": "Model_A_Lagrangian",
+          "mean_lat": -30.777,
+          "sd_lat": 2.158,
+          "map_lat": -32.5,
+          "ci90": [
+            -34.25,
+            -27.18
+          ],
+          "p_north_of_30S": 0.352,
+          "p_30S_to_36S": 0.6461,
+          "p_south_of_36S": 0.0019,
+          "log_evidence": -43.455,
+          "best_rmse": 1.2399
+        },
+        "Model_C": {
+          "model": "Model_C_Hierarchical",
+          "mean_lat": -30.161,
+          "sd_lat": 2.68,
+          "map_lat": -30.5,
+          "ci90": [
+            -34.83,
+            -25.93
+          ],
+          "p_north_of_30S": 0.439,
+          "p_30S_to_36S": 0.5582,
+          "p_south_of_36S": 0.0029,
+          "log_evidence": 3.264,
+          "best_rmse": 0.2127
+        }
+      },
+      "cal_shift_+0.0C": {
+        "Model_A": {
+          "model": "Model_A_Lagrangian",
+          "mean_lat": -31.686,
+          "sd_lat": 2.08,
+          "map_lat": -32.0,
+          "ci90": [
+            -35.17,
+            -28.21
+          ],
+          "p_north_of_30S": 0.2148,
+          "p_30S_to_36S": 0.78,
+          "p_south_of_36S": 0.0052,
+          "log_evidence": -42.977,
+          "best_rmse": 1.0121
+        },
+        "Model_C": {
+          "model": "Model_C_Hierarchical",
+          "mean_lat": -30.94,
+          "sd_lat": 2.689,
+          "map_lat": -30.5,
+          "ci90": [
+            -35.33,
+            -26.43
+          ],
+          "p_north_of_30S": 0.3284,
+          "p_30S_to_36S": 0.6663,
+          "p_south_of_36S": 0.0053,
+          "log_evidence": 3.439,
+          "best_rmse": 0.2082
+        }
+      },
+      "cal_shift_+0.5C": {
+        "Model_A": {
+          "model": "Model_A_Lagrangian",
+          "mean_lat": -32.687,
+          "sd_lat": 1.904,
+          "map_lat": -32.0,
+          "ci90": [
+            -35.76,
+            -29.3
+          ],
+          "p_north_of_30S": 0.0895,
+          "p_30S_to_36S": 0.8962,
+          "p_south_of_36S": 0.0143,
+          "log_evidence": -42.778,
+          "best_rmse": 1.0057
+        },
+        "Model_C": {
+          "model": "Model_C_Hierarchical",
+          "mean_lat": -31.725,
+          "sd_lat": 2.611,
+          "map_lat": -33.5,
+          "ci90": [
+            -35.66,
+            -27.16
+          ],
+          "p_north_of_30S": 0.2286,
+          "p_30S_to_36S": 0.762,
+          "p_south_of_36S": 0.0094,
+          "log_evidence": 3.521,
+          "best_rmse": 0.2033
+        }
+      },
+      "cal_shift_+1.0C": {
+        "Model_A": {
+          "model": "Model_A_Lagrangian",
+          "mean_lat": -33.548,
+          "sd_lat": 1.754,
+          "map_lat": -33.5,
+          "ci90": [
+            -36.17,
+            -31.09
+          ],
+          "p_north_of_30S": 0.0201,
+          "p_30S_to_36S": 0.9408,
+          "p_south_of_36S": 0.039,
+          "log_evidence": -42.655,
+          "best_rmse": 1.1087
+        },
+        "Model_C": {
+          "model": "Model_C_Hierarchical",
+          "mean_lat": -32.469,
+          "sd_lat": 2.442,
+          "map_lat": -33.5,
+          "ci90": [
+            -35.89,
+            -27.97
+          ],
+          "p_north_of_30S": 0.1467,
+          "p_30S_to_36S": 0.8376,
+          "p_south_of_36S": 0.0157,
+          "log_evidence": 3.511,
+          "best_rmse": 0.1857
+        }
+      }
+    },
+    "ModelA_Climatology_vs_Anomalies": {
+      "A2_G1_with_anom": {
+        "model": "Model_A_Lagrangian",
+        "mean_lat": -30.507,
+        "sd_lat": 3.797,
+        "map_lat": -27.0,
+        "ci90": [
+          -37.82,
+          -25.52
+        ],
+        "p_north_of_30S": 0.4758,
+        "p_30S_to_36S": 0.4344,
+        "p_south_of_36S": 0.0897,
+        "log_evidence": -18.843,
+        "best_rmse": 0.327
+      },
+      "A2_G1_clim_only": {
+        "model": "Model_A_Lagrangian",
+        "mean_lat": -30.579,
+        "sd_lat": 3.904,
+        "map_lat": -25.5,
+        "ci90": [
+          -38.04,
+          -25.52
+        ],
+        "p_north_of_30S": 0.4738,
+        "p_30S_to_36S": 0.4252,
+        "p_south_of_36S": 0.101,
+        "log_evidence": -17.278,
+        "best_rmse": 0.1468
+      },
+      "Extended_with_anom": {
+        "model": "Model_A_Lagrangian",
+        "mean_lat": -31.686,
+        "sd_lat": 2.08,
+        "map_lat": -32.0,
+        "ci90": [
+          -35.17,
+          -28.21
+        ],
+        "p_north_of_30S": 0.2148,
+        "p_30S_to_36S": 0.78,
+        "p_south_of_36S": 0.0052,
+        "log_evidence": -42.977,
+        "best_rmse": 1.0121
+      },
+      "Extended_clim_only": {
+        "model": "Model_A_Lagrangian",
+        "mean_lat": -29.41,
+        "sd_lat": 2.091,
+        "map_lat": -29.0,
+        "ci90": [
+          -32.67,
+          -26.12
+        ],
+        "p_north_of_30S": 0.5527,
+        "p_30S_to_36S": 0.4472,
+        "p_south_of_36S": 0.0001,
+        "log_evidence": -39.146,
+        "best_rmse": 1.2401
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Lane Status — `mh370_debris_barnacle_sst`
+
+- **Last Updated (UTC):** 2026-12-13T18:28:30Z
+- **Blinding State:** UNBLINDED AFTER PASSING ALL PRE-REGISTERED GATES (`9bf0808` committed pre-unblinding)
+- **Pre-Unblinding 4,000-Trial Control Summary (`results/controls_summary.json`):**
+  - **Model C (`HierarchicalIsotopeModel`, WINNER — G1=PASS, G2=PASS, G3=PASS):**
+    - Full-drift planted injections ($N=1,000$ across 26°S, 30°S, 34.5°S, 38°S): **MAE = `1.38°`**, **90% CI coverage = `94.8%`**, **SD = `1.89°`**, **Pair(26/34.5) = `96.0%`**, **Pair(30/38) = `100.0%`**.
+    - Short-154d A2-G1-like injections ($N=1,000$): **MAE = `3.23°`**, **90% CI coverage = `93.6%`**, **SD = `3.86°`** (honest uncertainty widening).
+    - Null controls ($N=2,000$): **Wrong-Ocean (North Atlantic) Rejection = `99.4%` (AUROC = `0.999`)**, **Scrambled-Season Rejection = `99.4%` (AUROC = `0.999`)**.
+    - **Out-of-Model Drift Stress Test (R2 disclosure, $N=160$ drift-velocity-free Fourier corridors):** Model C degrades from **MAE `1.38°` → `2.52°`**, **90% CI coverage `94.8%` → `66.2%`** (below the Gate 1 `80%` floor), and median `log_evidence` `+2.94` → `+0.94` (still well above `-2.93` null rejection). Reported `±2.69°` posterior uncertainty is therefore conditional on the parameterized gyre drift ensemble (see `GRIEF.md` Critique 2).
+  - **Model A (`ForwardLagrangianModel` — G1=PASS, G2=PASS, G3=FAIL):** Full-drift MAE `1.66°`, Cov90 `80.3%`, Pair `88.2%`/`98.2%`; Wrong-Ocean Rej `57.6%` (AUROC `0.891`), Scrambled Rej `84.4%` (AUROC `0.968`). Lost to Model C due to linear growth assumption & constant $\delta^{18}\text{O}_{sw}$.
+  - **Model B (`ThermalEnvelopeModel` — G1=FAIL, G2=PASS, G3=FAIL):** Full-drift MAE `2.11°`, Cov90 `99.9%`; Wrong-Ocean Rej `23.1%` (AUROC `0.739`), Scrambled Rej `24.6%` (AUROC `0.674`). Lost because 6D envelope quantiles drop seasonal phase.
+- **Unblinded Réunion Flaperon Barnacle Posteriors (`results/unblinded_posteriors.json`, Primary = Model C):**
+  - **Al-Qattan et al. (2023) A2-G1 (154d, 27→24.5°C):** Mean **`-30.84° ± 3.92°`**, MAP `-27.0°`, 90% CI **`[-38.26°, -25.57°]`**, `P(>30°S)=44.4%`, `P(30–36°S)=44.5%`, `P(<36°S)=11.1%` (non-discriminative across 25–38°S due to 354-day attachment delay).
+  - **ATSB Appendix F / De Deckker Extended-Drift (24→18→25°C):** Mean **`-30.94° ± 2.69°`**, MAP `-30.5°`, 90% CI **`[-35.33°, -26.43°]`**, `P(>30°S)=32.8%`, `P(30–36°S)=66.6%`, `P(<36°S)=0.53%` (strongly disfavors south of 36°S; if `T_min=16.5°C`, `P(30–36°S)=89.0%–91.3%`, `P(<36°S)=3.0%`).
+  - **Joint (A2-G1 + Extended):** Mean **`-30.57° ± 2.61°`**, MAP `-30.5°`, 90% CI **`[-34.92°, -26.30°]`**, `P(30–36°S)=62.5%`, `P(>30°S)=37.2%`, `P(<36°S)=0.26%`.
+- **Completed:**
+  - `FREEZE.md` committed (`9815170`), pre-unblinding code + controls + `ASSUMPTIONS.md` committed (`9bf0808`)
+  - **R1 Referee Revisions Completed (2026-12-13):**
+    - **R1 (Silent GISS fallback fixed):** `src/fetch_oisst.py` automatically downloads `giss_calculated_d18O_v1_1.nc` from NASA GISS; `OceanGrid.load` in `src/physics.py` raises `FileNotFoundError` if an explicit `giss_npz` path is missing; `dependencies = ["numpy", "scipy", "pytest"]` declared in `pyproject.toml`; permanent regression test `test_ocean_grid_missing_giss_raises_file_not_found` added (9/9 pytest passing).
+    - **R2 (Out-of-model drift stress test disclosed):** `MAE 1.38° → 2.52°`, `Cov90 94.8% → 66.2%` disclosed in `GRIEF.md` (Critique 2) and `STATUS.md` (`FREEZE.md` untouched).
+    - **R3 (Held-out seed in `src/assumptions_audit.py`):** Independent held-out trajectory ensemble (`seed = 20140308 + 77777`) used for Assumptions 2 & 4; `ASSUMPTIONS.md` and `results/assumptions_audit.json` updated (`delay=354d` MAE `3.413°`, SD `3.860°`; `-0.5°C` shift `-0.653°` Model A / `-0.634°` Model C).
+    - Non-blocking notes cleaned up (dead `vb` line removed in `src/models.py`; synthetic `d18o_w` mismatch, joint independence approximation, and wrong-ocean null difficulty disclosed in `GRIEF.md`).
+  - **Post-R1 fresh-clone rerun verification (2026-12-13T18:28:16Z on `6d539cb`):** **PASS — BIT-FOR-BIT IDENTICAL** (`git clone` → automatic NASA GISS `calculated_d18O_v1_1.nc` download + NOAA OISST v2.1 fetch → 9/9 pytest in 4.14s → regenerate 6,200 Lagrangian + 12,400 corridor paths → `src.assumptions_audit` & `src.unblind_targets` → `diff -u` zero diff on both `results/assumptions_audit.json` and `results/unblinded_posteriors.json`).
+- **Status:** COMPLETE (strictly private).
