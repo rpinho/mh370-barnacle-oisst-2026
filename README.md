@@ -1,5 +1,7 @@
 # MH370 Barnacle Oxygen-Isotope & NOAA OISST v2.1 Bayesian Inversion (2026)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25163586.svg)](https://doi.org/10.5281/zenodo.25163586)
+
 > **Policy Notice:** This archival open-science repository is under a **social embargo** (no X/social media promotion or external outreach). See [`LAUNCH_FACTS.md`](LAUNCH_FACTS.md).
 
 A blind, pre-registered, three-model Bayesian inversion of goose-barnacle (*Lepas*) shell calcite oxygen-isotope ($\delta^{18}\text{O}$) thermal profiles recovered from the Malaysia Airlines Flight 370 (MH370) Réunion flaperon, evaluated directly against **daily `0.25°` NOAA OISST v2.1 (2014–2015)** and **gridded NASA GISS seawater $\delta^{18}\text{O}_{sw}$** across the South Indian Ocean.
@@ -125,3 +127,20 @@ python -m src.unblind_targets
 ## License
 
 Released under [CC-BY-4.0](LICENSE).
+
+---
+
+## Citation
+
+```bibtex
+@software{pinho_2026_mh370_barnacle_oisst,
+  author       = {Pinho, Ricardo},
+  title        = {{Blind Clean-Room Bayesian Inversion of MH370 Réunion Flaperon Barnacle Oxygen-Isotope Profiles Using Daily NOAA OISST v2.1 and NASA GISS Seawater d18O}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {1.0.0},
+  doi          = {10.5281/zenodo.25163586},
+  url          = {https://doi.org/10.5281/zenodo.25163586}
+}
+```
